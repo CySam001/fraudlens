@@ -4,6 +4,12 @@ An AI investigation layer for fraud cases in African payments. It takes a flagge
 
 **The fraud type is never an input. It's the thing the system has to work out.**
 
+### [▶ Play the demo](https://cysam001.github.io/fraudlens/)
+
+You get the same case file an analyst gets. Call it **fraud**, **legitimate** or **escalate**, then see if you were right. 30 synthetic cases, nothing to install.
+
+![A case file on the left, and three buttons asking the visitor to make the call](docs/make-the-call.png)
+
 ![status](https://img.shields.io/badge/status-demo-E0A64B) ![data](https://img.shields.io/badge/data-synthetic%20only-4FB79A) ![stack](https://img.shields.io/badge/stack-React%20%2B%20Vite%20%2B%20Express-25464B)
 
 ---
@@ -72,6 +78,20 @@ Being straight about this, because a portfolio project that claims production-re
 
 ---
 
+## The hosted demo and the live version
+
+| | Hosted demo | Running locally |
+|---|---|---|
+| Make your own call on all 30 cases | Yes | Yes |
+| Investigations | 4 prewritten examples | Live model analysis on all 30 |
+| API key needed | No | Yes |
+
+The hosted demo has no server and no key, so its four example investigations are prewritten to show the shape of the output. They are not model results, and the page says so.
+
+![A finished example investigation, with evidence, verdict, case note and next checks](docs/investigation.png)
+
+---
+
 ## Running it locally
 
 The frontend never holds the API key. Calls go to a small Express proxy (`server/proxy.js`) that attaches the key server-side and forwards to the Anthropic API. This is the standard, safe pattern — keys live on the server, never in client code.
@@ -112,9 +132,10 @@ fraudlens/
 │   └── proxy.js          Express proxy — holds the API key, forwards to Anthropic
 ├── src/
 │   ├── data/cases.js     the 30 synthetic cases + intake sources
+│   ├── data/samples.js   four prewritten examples for the hosted demo
 │   ├── lib/pipeline.js   the five-step pipeline and its prompts
 │   ├── lib/claude.js     client — talks to the proxy, never to Anthropic directly
-│   ├── components/       FraudLens (orchestrator), Gauge, Verdict
+│   ├── components/       FraudLens (orchestrator), YourCall, Gauge, Verdict
 │   ├── theme.js          palette tokens
 │   └── main.jsx
 ├── .env.example          copy to .env and add your key
